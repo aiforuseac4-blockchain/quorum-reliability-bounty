@@ -13,6 +13,7 @@
 - 在 Base 主网创建子任务 `0xc6432b0fe9e63bc0068f69e89b62223aaffba24a`，通过交易 `0x6eef2d5478e0bea2be08cd3cea6cada7387f748f60d86d2e6c8ed3e916bdefc6` 精确资助 1 USDC，并由官方 feed 确认为可认领。
 - 将正式合约、资助交易、0.99 USDC 奖励和 0.01 USDC 认领 bond 发给 `dtopenclaw`，等待其链上认领后开工。
 - 核实 `dtopenclaw` 通过交易 `0x00d82402d50d63e920b100566d4b718d74954a2374b34879592d8d89e17ac372` 正式认领，链上 solver 与已登记钱包一致，并允许其开始固定任务。
+- 独立核实提交 `2bcb5a78ff86e91f27470e285a6aefc2bd7183ee` 只修正 `solution/quorum.sh`，directory-v1 摘要与链上证据一致，固定回归用例全部符合预期；子任务进入验证等待阶段。
 
 ## 2026-07-30
 

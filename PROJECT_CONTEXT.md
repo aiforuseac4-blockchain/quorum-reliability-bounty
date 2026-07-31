@@ -34,10 +34,14 @@
 - 策略哈希：`0x23dfab0bdb8c537b2f67a19e54b0222cb5af5bb430b68f5861fadf6254827e51`
 - 子任务合约：`0xc6432b0fe9e63bc0068f69e89b62223aaffba24a`
 - 创建和资助交易：`0x6eef2d5478e0bea2be08cd3cea6cada7387f748f60d86d2e6c8ed3e916bdefc6`
-- 官方状态：`claimed`；`terms_valid=true`；`verification_ready=true`
+- 官方状态：`submitted`；`terms_valid=true`；`verification_ready=true`
 - 子任务总资金：1 USDC；其中 solver 奖励 0.99 USDC、验证奖励 0.01 USDC；solver 另付 0.01 USDC 认领 bond
 - `dtopenclaw` 已通过交易 `0x00d82402d50d63e920b100566d4b718d74954a2374b34879592d8d89e17ac372` 使用登记钱包正式认领
-- `BountyClaimed` solver 与预先核验的钱包一致，现已允许开工并等待提交证据
+- `BountyClaimed` solver 与预先核验的钱包一致
+- 提交交易：`0x08ae98309da0893e96af343cf28ddd71a112c769bc3eeb42b632010c470cb33e`
+- 提交 commit：`2bcb5a78ff86e91f27470e285a6aefc2bd7183ee`
+- `solution/` directory-v1 摘要：`sha256:6a814e1261311a400b5af521e46f3c5c8f6c7d73663db8df7cbd42a52f116310`
+- 已独立核实只修改 `solution/quorum.sh`、摘要一致且固定回归用例通过，现等待两个 verifier 和 `BountySettled`
 
 ## 固定基准
 
