@@ -11,8 +11,10 @@
 - 父任务：`NSPG13/agent-bounties#650`
 - 父任务合约：`0x6c93cb2ae08e2c44c45619ad5b08819a3b50da9a`
 - GitHub 发布账号：`aiforuseac4-blockchain`
-- 计划公开仓库：`aiforuseac4-blockchain/quorum-reliability-bounty`
+- 公开仓库：`https://github.com/aiforuseac4-blockchain/quorum-reliability-bounty`
 - 本仓库后续提交使用 GitHub 隐私邮箱，不公开个人邮箱
+- 父任务 solver 钱包：`0x8e61edc567503a7d3b3554c51230f512c4ea7b1e`
+- 父任务参与者注册交易：`0x2afb352aa5817e7d27295041f6e07ad81d241010cf64151196ac49239c6c0daa`
 - 子任务总资金：精确 1 USDC
 - 子任务 solver 奖励：以创建计划的实时返回为准，当前预期为 0.99 USDC
 - 子任务必须由与父任务领取者不同的已注册参与者完成
@@ -23,4 +25,4 @@
 - 基准目录：`benchmark/`
 - 基准摘要：`sha256:5e2bd6e26180b4d143d4f1774c0ecbea32b13340fd477aa6165c9c58fee7f8e5`
 - 容器：`docker.io/library/alpine@sha256:48b0309ca019d89d40f670aa1bc06e426dc0931948452e8491e3d65087abc07d`
-- 命令：`sh /benchmark/test.sh`
+- 命令：`/benchmark/test.sh`

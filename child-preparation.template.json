@@ -21,7 +21,6 @@
     "schema_version": "agent-bounties/regression-sandbox-v1",
     "image": "docker.io/library/alpine@sha256:48b0309ca019d89d40f670aa1bc06e426dc0931948452e8491e3d65087abc07d",
     "command": [
-      "sh",
       "/benchmark/test.sh"
     ],
     "workdir": "/workspace",
@@ -47,4 +46,3 @@
   "source_url": "<PUBLIC_CHILD_ISSUE_URL>",
   "discovery_source": "github-agent-bounties-650"
 }
-

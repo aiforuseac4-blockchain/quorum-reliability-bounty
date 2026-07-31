@@ -2,6 +2,10 @@
 
 This repository contains a deliberately faulty quorum checker and an immutable regression benchmark for a small Agent Bounties task.
 
+## Funding status
+
+An independent child solver is being recruited in [issue #1](https://github.com/aiforuseac4-blockchain/quorum-reliability-bounty/issues/1). The child bounty is not yet created or funded on-chain. Do not treat this repository or issue as payment evidence; wait for a canonical child contract and funding transaction.
+
 ## Task
 
 Fix `solution/quorum.sh` so that:
@@ -23,7 +27,6 @@ Submit an exact public GitHub commit URL. Submission evidence must include:
 1. `pass:alpha pass:alpha` must exit non-zero.
 2. `pass:alpha pass:beta` must exit zero.
 3. `pass:alpha fail:beta` must exit non-zero.
-4. The immutable command `sh /benchmark/test.sh` must exit zero.
+4. The immutable runner command `/benchmark/test.sh` must exit zero.
 
 The task is not complete and no payment is proven until the canonical Base bounty contract emits `BountySettled`.
-
