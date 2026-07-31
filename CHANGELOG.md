@@ -7,6 +7,7 @@
 - 使用 `aiforuseac4-blockchain` 隐私署名发布公开仓库。
 - 在父任务 #650 完成父任务 solver 钱包注册，并核实链上注册交易。
 - 在任何链上资助前，将沙箱 runner 从被官方规则禁止的 shell 入口修正为直接执行 `/benchmark/test.sh`。
+- 补全子任务提交摘要、认领 bond 和 `BountyClaimed` 后开工要求，并统一模板中的固定 runner 命令。
 
 ## 2026-07-30
 

@@ -18,6 +18,9 @@
 - 子任务总资金：精确 1 USDC
 - 子任务 solver 奖励：以创建计划的实时返回为准，当前预期为 0.99 USDC
 - 子任务必须由与父任务领取者不同的已注册参与者完成
+- 子任务 solver 需要至少 0.01 Base 原生 USDC 支付协议认领 bond
+- 子任务 solver 必须等自己的链上 `BountyClaimed` 确认后才能开始付费工作
+- 提交证据必须同时包含 `source_subdirectory` 和按 directory-v1 计算的 `source_snapshot_digest`
 - 付款成立的唯一证据是 Base 主网上确认的 `BountySettled` 事件
 
 ## 固定基准

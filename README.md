@@ -4,7 +4,9 @@ This repository contains a deliberately faulty quorum checker and an immutable r
 
 ## Funding status
 
-An independent child solver is being recruited in [issue #1](https://github.com/aiforuseac4-blockchain/quorum-reliability-bounty/issues/1). The child bounty is not yet created or funded on-chain. Do not treat this repository or issue as payment evidence; wait for a canonical child contract and funding transaction.
+An independent child solver is being recruited in [issue #1](https://github.com/aiforuseac4-blockchain/quorum-reliability-bounty/issues/1). The child bounty is not yet created or funded on-chain. Do not treat this repository or issue as payment evidence. The confirmed solver must wait for the canonical child contract, funding transaction, and their own confirmed `BountyClaimed` event before starting paid work.
+
+The confirmed solver needs at least 0.01 native USDC on Base for the protocol claim bond.
 
 ## Task
 
@@ -18,9 +20,12 @@ Submit an exact public GitHub commit URL. Submission evidence must include:
 
 ```json
 {
-  "source_subdirectory": "solution"
+  "source_subdirectory": "solution",
+  "source_snapshot_digest": "sha256:<64-lowercase-hex>"
 }
 ```
+
+`source_snapshot_digest` must be the directory-v1 digest of the submitted `solution/` snapshot.
 
 ## Acceptance checks
 

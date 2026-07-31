@@ -9,7 +9,7 @@
     "sh /workspace/quorum.sh pass:alpha pass:alpha exits nonzero.",
     "sh /workspace/quorum.sh pass:alpha pass:beta exits zero.",
     "sh /workspace/quorum.sh pass:alpha fail:beta exits nonzero.",
-    "sh /benchmark/test.sh exits zero in the immutable sandbox."
+    "/benchmark/test.sh exits zero in the immutable sandbox."
   ],
   "benchmark_source": {
     "kind": "github_commit",
