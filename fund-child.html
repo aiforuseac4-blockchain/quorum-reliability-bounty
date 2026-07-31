@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://mainnet.base.org https://api.agentbounties.app; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    >
+    <title>确认 1 USDC 子任务</title>
+    <style>
+      :root {
+        --paper: oklch(97% 0.018 88);
+        --ink: oklch(23% 0.025 68);
+        --muted: oklch(48% 0.025 68);
+        --line: oklch(82% 0.03 82);
+        --safe: oklch(38% 0.105 153);
+        --safe-soft: oklch(92% 0.045 153);
+        --warn: oklch(53% 0.13 55);
+        --danger: oklch(48% 0.17 28);
+        --focus: oklch(52% 0.14 255);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Avenir Next", "Hiragino Sans GB", "PingFang SC", sans-serif;
+        line-height: 1.55;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          linear-gradient(90deg, transparent 0 5.5vw, color-mix(in oklch, var(--line) 58%, transparent) 5.5vw calc(5.5vw + 1px), transparent calc(5.5vw + 1px)),
+          var(--paper);
+      }
+
+      a {
+        color: inherit;
+        text-underline-offset: 0.22em;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem clamp(1.25rem, 5vw, 4rem);
+        border-bottom: 1px solid var(--line);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .topbar p {
+        margin: 0;
+      }
+
+      .plan-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--muted);
+        letter-spacing: 0.03em;
+        text-transform: none;
+      }
+
+      .plan-badge::before {
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: var(--line);
+        content: "";
+      }
+
+      .plan-badge[data-state="ready"] {
+        color: var(--safe);
+      }
+
+      .plan-badge[data-state="ready"]::before {
+        background: var(--safe);
+      }
+
+      main {
+        width: min(100% - 2.5rem, 48rem);
+        margin: 0 auto;
+        padding: clamp(3rem, 9vw, 7rem) 0 4rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: var(--safe);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 12ch;
+        margin: 0;
+        font-family: "Iowan Old Style", "Songti SC", serif;
+        font-size: clamp(2.5rem, 9vw, 5.75rem);
+        font-weight: 600;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+      }
+
+      .lede {
+        max-width: 39rem;
+        margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2.8vw, 1.2rem);
+      }
+
+      .amount-line {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: clamp(2.5rem, 7vw, 4.5rem);
+        padding: 1rem 0 0.8rem;
+        border-top: 2px solid var(--ink);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .amount-line span {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .amount-line strong {
+        font-size: clamp(1.25rem, 5vw, 2rem);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ledger,
+      .workflow,
+      .technical {
+        margin-top: clamp(2.5rem, 7vw, 4.5rem);
+      }
+
+      .ledger dl {
+        margin: 0;
+      }
+
+      .ledger div {
+        display: grid;
+        grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.7fr);
+        gap: 1rem;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      dt {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      dd {
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .safety {
+        margin-top: 2rem;
+        padding: 1rem 1.1rem;
+        background: var(--safe-soft);
+        color: color-mix(in oklch, var(--safe) 78%, var(--ink));
+        border-left: 0.28rem solid var(--safe);
+        font-size: 0.9rem;
+      }
+
+      .safety strong {
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      h2 {
+        margin: 0 0 1.25rem;
+        font-family: "Iowan Old Style", "Songti SC", serif;
+        font-size: clamp(1.65rem, 5vw, 2.35rem);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+
+      .steps {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+
+      .steps li {
+        display: grid;
+        grid-template-columns: 2.25rem 1fr auto;
+        gap: 0.8rem;
+        align-items: baseline;
+        padding: 1rem 0;
+        border-top: 1px solid var(--line);
+        counter-increment: step;
+      }
+
+      .steps li::before {
+        content: counter(step, decimal-leading-zero);
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .steps strong {
+        font-size: 0.96rem;
+      }
+
+      .step-state {
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .steps li[data-state="done"] .step-state {
+        color: var(--safe);
+        font-weight: 800;
+      }
+
+      .steps li[data-state="active"] {
+        color: var(--focus);
+      }
+
+      .steps li[data-state="failed"] {
+        color: var(--danger);
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      button {
+        min-height: 3.25rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--ink);
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      button.primary {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      button:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      button:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.42;
+      }
+
+      output {
+        display: block;
+        min-height: 3.6rem;
+        margin-top: 1rem;
+        padding: 0.9rem 0;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+      }
+
+      output[data-tone="success"] {
+        color: var(--safe);
+      }
+
+      output[data-tone="error"] {
+        color: var(--danger);
+      }
+
+      output[data-tone="working"] {
+        color: var(--focus);
+      }
+
+      details {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      summary {
+        padding: 1rem 0;
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      .contract-list {
+        margin: 0 0 1rem;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .contract-list li {
+        padding: 0.45rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      footer {
+        margin-top: 3rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      @media (max-width: 36rem) {
+        body {
+          background: var(--paper);
+        }
+
+        main {
+          width: min(100% - 2rem, 48rem);
+          padding-top: 2.75rem;
+        }
+
+        .topbar {
+          padding-inline: 1rem;
+        }
+
+        .topbar p {
+          max-width: 16ch;
+        }
+
+        .ledger div {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+
+        .actions {
+          grid-template-columns: 1fr;
+        }
+
+        .steps li {
+          grid-template-columns: 2rem 1fr;
+        }
+
+        .step-state {
+          grid-column: 2;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <script src="fund-child.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <p>Quorum Reliability / Base Mainnet</p>
+      <span id="plan-badge" class="plan-badge" data-state="loading">计划校验中</span>
+    </header>
+
+    <main>
+      <section aria-labelledby="page-title">
+        <p class="eyebrow">只做一件事</p>
+        <h1 id="page-title">把 1 USDC 放进已经确认的子任务</h1>
+        <p class="lede">
+          页面只允许官方计划中的三笔固定调用，并且每一步都等链上回执成功后才继续。
+          币安钱包仍会逐笔要求你本人确认。
+        </p>
+        <div class="amount-line">
+          <span>最大 USDC 支出</span>
+          <strong>1.000000 USDC</strong>
+        </div>
+      </section>
+
+      <section class="ledger" aria-label="固定交易摘要">
+        <dl>
+          <div>
+            <dt>网络</dt>
+            <dd>Base Mainnet · Chain ID 8453</dd>
+          </div>
+          <div>
+            <dt>指定钱包</dt>
+            <dd id="expected-wallet">0x8e61…7b1e</dd>
+          </div>
+          <div>
+            <dt>完成者</dt>
+            <dd>dtopenclaw · 0x03b7…f510</dd>
+          </div>
+          <div>
+            <dt>预测子任务</dt>
+            <dd id="predicted-child">0xc643…a24a</dd>
+          </div>
+          <div>
+            <dt>条款哈希</dt>
+            <dd id="terms-hash">0x1175…91c8</dd>
+          </div>
+        </dl>
+      </section>
+
+      <aside class="safety">
+        <strong>安全边界</strong>
+        不索取私钥或助记词，不签任意消息，不使用 Permit2，不做无限授权。
+        USDC 授权对象只有官方工厂合约，额度精确为 1 USDC。
+      </aside>
+
+      <section class="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">逐步确认</h2>
+        <ol class="steps" id="steps">
+          <li data-step="0" data-state="pending">
+            <strong>发布不可变条款</strong>
+            <span class="step-state">等待</span>
+          </li>
+          <li data-step="1" data-state="pending">
+            <strong>精确批准 1 USDC</strong>
+            <span class="step-state">等待</span>
+          </li>
+          <li data-step="2" data-state="pending">
+            <strong>创建并足额资助</strong>
+            <span class="step-state">等待</span>
+          </li>
+        </ol>
+
+        <div class="actions">
+          <button id="connect-wallet" type="button">连接币安钱包</button>
+          <button id="start-funding" class="primary" type="button" disabled>
+            开始三步确认
+          </button>
+        </div>
+        <output id="status" aria-live="polite">正在校验静态计划。</output>
+      </section>
+
+      <details class="technical">
+        <summary>查看三个固定合约</summary>
+        <ul class="contract-list">
+          <li>条款登记：0x35e5d49c12b75c119d33951c2c4f054c5732208c</li>
+          <li>Base USDC：0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</li>
+          <li>官方工厂：0x082c52131aaf0c56e76b075f895eab6fcab6d2f9</li>
+        </ul>
+      </details>
+
+      <footer>
+        <p>
+          交易哈希不等于付款完成。页面完成后仍会独立核对链上事件。
+          <a href="https://github.com/aiforuseac4-blockchain/quorum-reliability-bounty/issues/1">查看公开任务</a>
+          ·
+          <a href="fund-child-plan.json">查看原始交易计划</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
