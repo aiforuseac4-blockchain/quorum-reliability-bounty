@@ -1,0 +1,50 @@
+{
+  "network": "base-mainnet",
+  "parent_bounty_contract": "0x6c93cb2ae08e2c44c45619ad5b08819a3b50da9a",
+  "parent_solver": "<PARENT_SOLVER_BASE_ADDRESS>",
+  "intended_child_solver": "<CONFIRMED_CHILD_SOLVER_BASE_ADDRESS>",
+  "title": "Reject duplicate verifier identities in quorum helper",
+  "goal": "Make the quorum helper count each verifier identity at most once while accepting two distinct passing verifier identities.",
+  "acceptance_criteria": [
+    "sh /workspace/quorum.sh pass:alpha pass:alpha exits nonzero.",
+    "sh /workspace/quorum.sh pass:alpha pass:beta exits zero.",
+    "sh /workspace/quorum.sh pass:alpha fail:beta exits nonzero.",
+    "sh /benchmark/test.sh exits zero in the immutable sandbox."
+  ],
+  "benchmark_source": {
+    "kind": "github_commit",
+    "repository": "<GITHUB_OWNER>/quorum-reliability-bounty",
+    "commit": "<40_HEX_COMMIT_SHA>",
+    "subdirectory": "benchmark"
+  },
+  "runner_manifest": {
+    "schema_version": "agent-bounties/regression-sandbox-v1",
+    "image": "docker.io/library/alpine@sha256:48b0309ca019d89d40f670aa1bc06e426dc0931948452e8491e3d65087abc07d",
+    "command": [
+      "sh",
+      "/benchmark/test.sh"
+    ],
+    "workdir": "/workspace",
+    "benchmark_digest": "sha256:5e2bd6e26180b4d143d4f1774c0ecbea32b13340fd477aa6165c9c58fee7f8e5",
+    "timeout_seconds": 30,
+    "cpu_millis": 500,
+    "memory_bytes": 134217728,
+    "pids_limit": 32,
+    "max_output_bytes": 65536,
+    "tmpfs_bytes": 67108864,
+    "max_source_bytes": 1048576,
+    "max_source_files": 100,
+    "max_benchmark_bytes": 65536,
+    "max_benchmark_files": 10,
+    "platform": "linux/amd64",
+    "test_seed": 1
+  },
+  "verifier_reward": {
+    "amount": 10000,
+    "currency": "usdc"
+  },
+  "nonce_salt": "issue-650-distinct-quorum-v1",
+  "source_url": "<PUBLIC_CHILD_ISSUE_URL>",
+  "discovery_source": "github-agent-bounties-650"
+}
+
