@@ -27,14 +27,16 @@
 - 提交证据必须同时包含 `source_subdirectory` 和按 directory-v1 计算的 `source_snapshot_digest`
 - 付款成立的唯一证据是 Base 主网上确认的 `BountySettled` 事件
 
-## 已准备的链上条款
+## 已创建的链上子任务
 
-- 托管条款已发布，但尚未发送任何链上交易
+- 子任务已在 Base 主网创建并精确资助 1 USDC
 - 条款哈希：`0x11758b68d04cac47197f157907f4196287c3192c100ccdf0db767a514bf991c8`
 - 策略哈希：`0x23dfab0bdb8c537b2f67a19e54b0222cb5af5bb430b68f5861fadf6254827e51`
-- 预测子任务合约：`0xc6432b0fe9e63bc0068f69e89b62223aaffba24a`
+- 子任务合约：`0xc6432b0fe9e63bc0068f69e89b62223aaffba24a`
+- 创建和资助交易：`0x6eef2d5478e0bea2be08cd3cea6cada7387f748f60d86d2e6c8ed3e916bdefc6`
+- 官方状态：`claimable`；`terms_valid=true`；`verification_ready=true`
 - 子任务总资金：1 USDC；其中 solver 奖励 0.99 USDC、验证奖励 0.01 USDC；solver 另付 0.01 USDC 认领 bond
-- 待用户确认的三笔 Base 调用：发布条款、精确批准 1 USDC、创建并足额资助子任务
+- 已通知 `dtopenclaw` 立即使用登记钱包认领；在其 `BountyClaimed` 确认前仍不得开工
 
 ## 固定基准
 

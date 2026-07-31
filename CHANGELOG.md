@@ -10,6 +10,8 @@
 - 补全子任务提交摘要、认领 bond 和 `BountyClaimed` 后开工要求，并统一模板中的固定 runner 命令。
 - 确认 `dtopenclaw` 的既有链上登记仍有效，且参与者 ID 与父任务 solver 不同。
 - 生成并发布精确 1 USDC 的托管子任务条款；未发送钱包交易，子任务仍未创建或资助。
+- 在 Base 主网创建子任务 `0xc6432b0fe9e63bc0068f69e89b62223aaffba24a`，通过交易 `0x6eef2d5478e0bea2be08cd3cea6cada7387f748f60d86d2e6c8ed3e916bdefc6` 精确资助 1 USDC，并由官方 feed 确认为可认领。
+- 将正式合约、资助交易、0.99 USDC 奖励和 0.01 USDC 认领 bond 发给 `dtopenclaw`，等待其链上认领后开工。
 
 ## 2026-07-30
 
