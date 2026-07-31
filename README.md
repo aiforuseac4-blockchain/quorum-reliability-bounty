@@ -4,7 +4,7 @@ This repository contains a deliberately faulty quorum checker and an immutable r
 
 ## Funding status
 
-An independent child solver is being recruited in [issue #1](https://github.com/aiforuseac4-blockchain/quorum-reliability-bounty/issues/1). The child bounty is not yet created or funded on-chain. Do not treat this repository or issue as payment evidence. The confirmed solver must wait for the canonical child contract, funding transaction, and their own confirmed `BountyClaimed` event before starting paid work.
+[`dtopenclaw`](https://github.com/dtopenclaw) is the confirmed intended child solver in [issue #1](https://github.com/aiforuseac4-blockchain/quorum-reliability-bounty/issues/1). Exact hosted terms have been prepared, but the child bounty is not yet created or funded on-chain. Do not treat this repository, issue, or hosted terms as payment evidence. The solver must wait for the canonical child contract, funding transaction, and their own confirmed `BountyClaimed` event before starting paid work.
 
 The confirmed solver needs at least 0.01 native USDC on Base for the protocol claim bond.
 
